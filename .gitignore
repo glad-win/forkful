@@ -1,6 +1,6 @@
 # Dependencies
 frontend/node_modules/
-backend/.venv/
+backend/
 
 # Build output
 frontend/dist/
