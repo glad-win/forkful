@@ -1,2 +1,7 @@
+[project]
+name = "nom-nom"
+version = "0.1.0"
+dependencies = ["httpx"]
+
 [tool.vercel]
 entrypoint = "api.restaurants:handler"
