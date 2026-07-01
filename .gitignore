@@ -1,0 +1,17 @@
+# Dependencies
+frontend/node_modules/
+backend/.venv/
+
+# Build output
+frontend/dist/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+backend/.env
+
+# macOS
+.DS_Store

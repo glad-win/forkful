@@ -1,0 +1,72 @@
+@import 'leaflet/dist/leaflet.css';
+
+@font-face {
+  font-family: 'Indivisible';
+  src: url('/fonts/Indivisible_Variable.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Indivisible';
+  src: url('/fonts/Indivisible_Variable_Italic.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Indivisible', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    color: #010138;
+  }
+
+  b, strong, h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+  }
+}
+
+input[type="range"].rating-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #EBEBF8;
+  outline: none;
+}
+
+input[type="range"].rating-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+input[type="range"].rating-slider::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+input[type="range"].rating-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
