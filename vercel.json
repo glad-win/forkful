@@ -2,9 +2,7 @@
   "buildCommand": "cd frontend && npm install && npm run build",
   "outputDirectory": "frontend/dist",
   "functions": {
-    "api/restaurants.py": {
-      "runtime": "python3.12"
-    }
+    "api/restaurants.py": {}
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" }
