@@ -21,6 +21,7 @@ export default async function handler(req, res) {
     limit: "50",
     sort: "RATING",
     fields: FSQ_FIELDS,
+    fsq_category_ids: "4d4b7105d754a06374d81259", // Food > Restaurants
   });
 
   const response = await fetch(`${FSQ_API_URL}?${params}`, {
