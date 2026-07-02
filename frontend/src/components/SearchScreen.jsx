@@ -2,9 +2,9 @@ import { useState } from "react";
 
 const QUICK_CHIPS = [
   "pizza",
-  "sushi",
   "ramen",
   "tacos",
+  "thai",
   "burgers",
   "brunch",
   "pho",
