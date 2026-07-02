@@ -71,7 +71,7 @@ export default function CardScreen({
         <div className="px-1">
           <h2 className="text-2xl font-bold capitalize">{searchTerm}</h2>
           <p className="text-2xl font-medium mt-1">
-            Select {categoryLimit} you will try.
+            Select {categoryLimit} you would like to try.
           </p>
         </div>
         <div className="flex gap-2 px-1">
@@ -116,7 +116,7 @@ export default function CardScreen({
     current.location?.neighborhood?.[0] || current.location?.locality;
   const address = [current.location?.address, neighbourhood]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
   const cardTransform =
     animDir === "left"
       ? "translateX(-115%) rotate(-8deg)"
@@ -134,7 +134,7 @@ export default function CardScreen({
       <div className="px-1">
         <h2 className="text-2xl font-bold capitalize">{searchTerm}</h2>
         <p className="text-2xl font-medium mt-1">
-          Select {categoryLimit} you will try.
+          Select {categoryLimit} you would like to try.
         </p>
       </div>
 
@@ -150,127 +150,127 @@ export default function CardScreen({
       </div>
 
       <>
-            {/* Main card */}
-            <div
-              className="relative rounded-3xl overflow-hidden flex flex-col min-h-[410px]"
-              style={{
-                boxShadow:
-                  "-12px 0 24px rgba(0,0,0,0.08), 12px 0 24px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.06)",
-                transform: cardTransform,
-                opacity: cardOpacity,
-                transition: animDir
-                  ? "transform 0.28s cubic-bezier(0.4,0,0.6,1), opacity 0.28s ease"
-                  : "transform 0.22s cubic-bezier(0.2,0,0,1), opacity 0.22s ease",
-              }}>
-              {reviewing ? (
-                /* ── Review UI inside card ── */
-                <div className="flex flex-col bg-white">
-                  <ReviewForm
-                    restaurant={current}
-                    rating={rating}
-                    onRatingChange={setRating}
-                    note={note}
-                    onNoteChange={setNote}
-                    onSave={handleSave}
-                    onCancel={() => setReviewing(false)}
-                    edgeHeader
-                  />
+        {/* Main card */}
+        <div
+          className="relative rounded-3xl overflow-hidden flex flex-col min-h-[410px]"
+          style={{
+            boxShadow:
+              "-12px 0 24px rgba(0,0,0,0.08), 12px 0 24px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.06)",
+            transform: cardTransform,
+            opacity: cardOpacity,
+            transition: animDir
+              ? "transform 0.28s cubic-bezier(0.4,0,0.6,1), opacity 0.28s ease"
+              : "transform 0.22s cubic-bezier(0.2,0,0,1), opacity 0.22s ease",
+          }}>
+          {reviewing ? (
+            /* ── Review UI inside card ── */
+            <div className="flex flex-col bg-white">
+              <ReviewForm
+                restaurant={current}
+                rating={rating}
+                onRatingChange={setRating}
+                note={note}
+                onNoteChange={setNote}
+                onSave={handleSave}
+                onCancel={() => setReviewing(false)}
+                edgeHeader
+              />
+            </div>
+          ) : (
+            /* ── Map UI ── */
+            <>
+              {/* Skeleton placeholder shown until map loads */}
+              {!mapLoaded && (
+                <div className="absolute inset-0 bg-[#EBEBF8] flex flex-col justify-end p-5 gap-3 pointer-events-none">
+                  <div className="h-6 w-48 bg-[#D6D6F5] rounded-full opacity-60" />
+                  <div className="h-4 w-32 bg-[#D6D6F5] rounded-full opacity-40" />
                 </div>
-              ) : (
-                /* ── Map UI ── */
-                <>
-                  {/* Skeleton placeholder shown until map loads */}
-                  {!mapLoaded && (
-                    <div className="absolute inset-0 bg-[#EBEBF8] flex flex-col justify-end p-5 gap-3 pointer-events-none">
-                      <div className="h-6 w-48 bg-[#D6D6F5] rounded-full opacity-60" />
-                      <div className="h-4 w-32 bg-[#D6D6F5] rounded-full opacity-40" />
-                    </div>
-                  )}
-                  <iframe
-                    key={index}
-                    title="map"
-                    className="absolute inset-0 w-full h-full"
-                    style={{ border: 0 }}
-                    loading="eager"
-                    onLoad={() => setMapLoaded(true)}
-                    src={`https://www.google.com/maps?q=${encodeURIComponent(address + ", Toronto")}&output=embed`}
-                  />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.75) 70%)",
-                    }}
-                  />
-                  <button
-                    onClick={onDone}
-                    className="absolute top-4 right-4 bg-white/80 hover:bg-white transition-colors w-10 h-10 flex items-center justify-center rounded-full shadow z-10">
-                    <Undo2 size={22} className="text-indigo-600" />
-                  </button>
-                  <div className="relative z-10 mt-auto flex flex-col gap-3 p-5">
-                    <div
-                      className="cursor-pointer"
-                      onClick={() => setExpanded((e) => !e)}>
-                      <p
-                        className={`font-bold text-2xl text-white leading-tight ${expanded ? "" : "truncate"}`}>
-                        {current.name}
-                      </p>
-                      {address && (
-                        <p
-                          className={`text-xl font-medium text-white/80 ${expanded ? "" : "truncate"}`}>
-                          {address}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </>
               )}
-            </div>
-
-          {/* Action buttons */}
-          <div
-            className={`flex items-center justify-center gap-6 transition-opacity ${reviewing ? "opacity-30 pointer-events-none" : ""}`}>
-            <button
-              onClick={() => advance("left")}
-              className="w-16 h-16 flex items-center justify-center rounded-full bg-[#EBEBF8] hover:bg-[#ddddf2] transition-colors flex-shrink-0">
-              <X size={26} strokeWidth={2.5} className="text-[#4D4DE9]" />
-            </button>
-
-            <div className="flex flex-col items-center gap-1">
-              <button
-                disabled={categoryCount >= categoryLimit}
-                onClick={() => {
-                  onWantToTry(current);
-                  advance("right");
+              <iframe
+                key={index}
+                title="map"
+                className="absolute inset-0 w-full h-full"
+                style={{ border: 0 }}
+                loading="eager"
+                onLoad={() => setMapLoaded(true)}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(address + ", Toronto")}&output=embed`}
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.75) 70%)",
                 }}
-                className={`w-[75px] h-[75px] flex items-center justify-center rounded-full transition-colors flex-shrink-0 shadow-lg ${categoryCount >= categoryLimit ? "bg-[#EBEBF8] cursor-not-allowed" : "bg-[#4D4DE9] hover:bg-[#3d3dd9]"}`}>
-                <Heart
-                  size={28}
-                  strokeWidth={2}
-                  className={
-                    categoryCount >= categoryLimit
-                      ? "text-[#9292B4] fill-[#9292B4]"
-                      : "text-white fill-white"
-                  }
-                />
+              />
+              <button
+                onClick={onDone}
+                className="absolute top-4 right-4 bg-white/80 hover:bg-white transition-colors w-10 h-10 flex items-center justify-center rounded-full shadow z-10">
+                <Undo2 size={22} className="text-indigo-600" />
               </button>
-              {categoryCount >= categoryLimit && (
-                <span className="text-xs font-semibold text-[#9292B4]">
-                  List full
-                </span>
-              )}
-            </div>
+              <div className="relative z-10 mt-auto flex flex-col gap-3 p-5">
+                <div
+                  className="cursor-pointer"
+                  onClick={() => setExpanded((e) => !e)}>
+                  <p
+                    className={`font-bold text-2xl text-white leading-tight ${expanded ? "" : "truncate"}`}>
+                    {current.name}
+                  </p>
+                  {address && (
+                    <p
+                      className={`text-xl font-medium text-white/80 ${expanded ? "" : "truncate"}`}>
+                      {address}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+        </div>
 
+        {/* Action buttons */}
+        <div
+          className={`flex items-center justify-center gap-6 transition-opacity ${reviewing ? "opacity-30 pointer-events-none" : ""}`}>
+          <button
+            onClick={() => advance("left")}
+            className="w-16 h-16 flex items-center justify-center rounded-full bg-[#EBEBF8] hover:bg-[#ddddf2] transition-colors flex-shrink-0">
+            <X size={26} strokeWidth={2.5} className="text-[#4D4DE9]" />
+          </button>
+
+          <div className="flex flex-col items-center gap-1">
             <button
-              onClick={openReview}
-              className="w-16 h-16 flex items-center justify-center rounded-full bg-[#EBEBF8] hover:bg-[#ddddf2] transition-colors flex-shrink-0">
-              <CircleCheckBig
-                size={26}
-                strokeWidth={2.5}
-                className="text-[#4D4DE9]"
+              disabled={categoryCount >= categoryLimit}
+              onClick={() => {
+                onWantToTry(current);
+                advance("right");
+              }}
+              className={`w-[75px] h-[75px] flex items-center justify-center rounded-full transition-colors flex-shrink-0 shadow-lg ${categoryCount >= categoryLimit ? "bg-[#EBEBF8] cursor-not-allowed" : "bg-[#4D4DE9] hover:bg-[#3d3dd9]"}`}>
+              <Heart
+                size={28}
+                strokeWidth={2}
+                className={
+                  categoryCount >= categoryLimit
+                    ? "text-[#9292B4] fill-[#9292B4]"
+                    : "text-white fill-white"
+                }
               />
             </button>
+            {categoryCount >= categoryLimit && (
+              <span className="text-xs font-semibold text-[#9292B4]">
+                List full
+              </span>
+            )}
           </div>
+
+          <button
+            onClick={openReview}
+            className="w-16 h-16 flex items-center justify-center rounded-full bg-[#EBEBF8] hover:bg-[#ddddf2] transition-colors flex-shrink-0">
+            <CircleCheckBig
+              size={26}
+              strokeWidth={2.5}
+              className="text-[#4D4DE9]"
+            />
+          </button>
+        </div>
       </>
     </div>
   );
