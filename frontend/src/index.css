@@ -19,6 +19,23 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body {
+    min-height: 100dvh;
+    background-color: #fff;
+  }
+
+  @media (min-width: 768px) {
+    html,
+    body {
+      background:
+        radial-gradient(circle at -5% -5%, rgba(99, 102, 241, 0.4), transparent 55%),
+        radial-gradient(circle at 105% 30%, rgba(168, 85, 247, 0.35), transparent 55%),
+        radial-gradient(circle at 35% 105%, rgba(236, 72, 153, 0.25), transparent 55%),
+        linear-gradient(to bottom right, #000018 0%, #0c0530 50%, #1c0a45 100%);
+    }
+  }
+
   body {
     font-family: 'Indivisible', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: 400;
