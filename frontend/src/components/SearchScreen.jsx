@@ -22,7 +22,7 @@ export default function SearchScreen({ onSearch, loading }) {
   }
 
   return (
-    <div className="flex flex-col gap-8 mt-4">
+    <div className="flex flex-col gap-8">
       <div>
         <h2 className="text-2xl font-bold">What are you feeling?</h2>
         <p className="text-2xl font-semibold mt-1">
@@ -47,7 +47,7 @@ export default function SearchScreen({ onSearch, loading }) {
         </button>
       </div>
 
-      <div className="mt-6">
+      <div>
         <p className="text-2xl font-bold mb-3">Quick picks</p>
         <div className="flex items-center gap-3 mb-3">
           <img src="/what-emoji.png" alt="" className="w-12 h-12 -mt-2" />

@@ -3,8 +3,10 @@ import SearchScreen from "./components/SearchScreen";
 import CardScreen from "./components/CardScreen";
 import MyPlacesScreen from "./components/MyPlacesScreen";
 import AuthModal from "./components/AuthModal";
+import StickyNotes from "./components/StickyNote";
+import DesktopBackdrop from "./components/DesktopBackdrop";
+import Header from "./components/Header";
 import { supabase } from "./lib/supabase";
-import { User, UserCheck } from "lucide-react";
 
 const SCREENS = { SEARCH: "search", CARDS: "cards", MY_PLACES: "my_places" };
 
@@ -250,100 +252,84 @@ export default function App() {
         .match({ user_id: user.id, fsq_place_id: id });
   }
 
-  const totalSaved = wantToTry.length + tried.length;
+  async function handleSignOut() {
+    await supabase.auth.signOut();
+    setUser(null);
+    setWantToTry([]);
+    setTried([]);
+    localStorage.removeItem("nom-nom:want-to-try");
+    localStorage.removeItem("nom-nom:tried");
+    setScreen(SCREENS.SEARCH);
+  }
 
   return (
-    <div
-      className={`h-dvh flex flex-col overflow-hidden ${screen === SCREENS.MY_PLACES ? "" : "bg-white"}`}
-      style={
-        screen === SCREENS.MY_PLACES
-          ? {
-              background: "linear-gradient(to bottom, #ffffff 0%, #F5F5FE 30%)",
-            }
-          : {}
-      }>
+    <div className="min-h-dvh w-full bg-white md:relative md:z-0 md:overflow-hidden md:bg-gradient-to-br md:from-[#000018] md:via-[#0c0530] md:to-[#1c0a45] md:flex md:items-center md:justify-center md:p-8">
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
 
-      <header className="w-full bg-white border-b border-gray-100 py-3">
-        <div className="max-w-sm mx-auto px-4 flex items-center gap-2">
-          <button
-            onClick={() => setScreen(SCREENS.SEARCH)}
-            className="flex items-center gap-1.5">
-            <h1 className="text-lg font-bold tracking-tight">nom-nom</h1>
-          </button>
-          <span className="flex-1" />
+      <DesktopBackdrop />
 
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setScreen(SCREENS.MY_PLACES)}
-              className="relative text-sm font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-full transition-colors">
-              My Places
-            </button>
+      <div className="md:relative md:z-10">
+        <div className="hidden md:block absolute -z-10 -inset-6 rounded-[3rem] bg-indigo-400/40 blur-2xl" />
 
-            {user ? (
-              <button
-                onClick={async () => {
-                  await supabase.auth.signOut();
-                  setUser(null);
-                  setWantToTry([]);
-                  setTried([]);
-                  localStorage.removeItem("nom-nom:want-to-try");
-                  localStorage.removeItem("nom-nom:tried");
-                  setScreen(SCREENS.SEARCH);
-                }}
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors"
-                title="Sign out">
-                <UserCheck size={18} strokeWidth={2.5} />
-              </button>
-            ) : (
-              <button
-                onClick={() => setShowAuth(true)}
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors"
-                title="Sign in">
-                <User size={18} strokeWidth={2.5} />
-              </button>
-            )}
-          </div>
-        </div>
-      </header>
+        <StickyNotes />
 
-      <main className="w-full flex-1 overflow-y-auto">
-        <div className="max-w-sm mx-auto px-4 py-6">
-          {error && (
-            <div className="mb-4 bg-red-50 border border-red-200 text-red-600 rounded-2xl px-4 py-3 text-sm">
-              {error}
+        <div
+          className={`h-dvh w-full flex flex-col overflow-hidden md:h-[88dvh] md:w-[400px] md:flex-none md:rounded-[2.2rem] md:border md:border-white/60 md:shadow-[0_30px_70px_-20px_rgba(99,102,241,0.35)] ${screen === SCREENS.MY_PLACES ? "" : "bg-white"}`}
+          style={
+            screen === SCREENS.MY_PLACES
+              ? {
+                  background:
+                    "linear-gradient(to bottom, #ffffff 0%, #F5F5FE 30%)",
+                }
+              : {}
+          }>
+          <Header
+            onLogoClick={() => setScreen(SCREENS.SEARCH)}
+            onMyPlaces={() => setScreen(SCREENS.MY_PLACES)}
+            user={user}
+            onSignOut={handleSignOut}
+            onSignIn={() => setShowAuth(true)}
+          />
+
+          <main className="w-full flex-1 overflow-y-auto">
+            <div className="max-w-sm mx-auto px-4 py-6 md:py-8">
+              {error && (
+                <div className="mb-4 bg-red-50 border border-red-200 text-red-600 rounded-2xl px-4 py-3 text-sm">
+                  {error}
+                </div>
+              )}
+
+              {screen === SCREENS.SEARCH && (
+                <SearchScreen onSearch={handleSearch} loading={loading} />
+              )}
+              {screen === SCREENS.CARDS && (
+                <CardScreen
+                  restaurants={restaurants}
+                  searchTerm={searchTerm}
+                  onWantToTry={addToWantToTry}
+                  onTried={addToTried}
+                  onDone={() => setScreen(SCREENS.SEARCH)}
+                  onMyPlaces={() => setScreen(SCREENS.MY_PLACES)}
+                  categoryCount={
+                    wantToTry.filter((r) => r.searchCategory === searchTerm)
+                      .length
+                  }
+                  categoryLimit={NEXT_UP_PER_CATEGORY}
+                />
+              )}
+              {screen === SCREENS.MY_PLACES && (
+                <MyPlacesScreen
+                  wantToTry={wantToTry}
+                  tried={tried}
+                  onRemoveWantToTry={removeFromWantToTry}
+                  onRemoveTried={removeFromTried}
+                  onTried={addToTried}
+                />
+              )}
             </div>
-          )}
-
-          {screen === SCREENS.SEARCH && (
-            <SearchScreen onSearch={handleSearch} loading={loading} />
-          )}
-          {screen === SCREENS.CARDS && (
-            <CardScreen
-              restaurants={restaurants}
-              searchTerm={searchTerm}
-              onWantToTry={addToWantToTry}
-              onTried={addToTried}
-              onDone={() => setScreen(SCREENS.SEARCH)}
-              onMyPlaces={() => setScreen(SCREENS.MY_PLACES)}
-              categoryCount={
-                wantToTry.filter((r) => r.searchCategory === searchTerm).length
-              }
-              categoryLimit={NEXT_UP_PER_CATEGORY}
-            />
-          )}
-          {screen === SCREENS.MY_PLACES && (
-            <MyPlacesScreen
-              wantToTry={wantToTry}
-              tried={tried}
-              onRemoveWantToTry={removeFromWantToTry}
-              onRemoveTried={removeFromTried}
-              onTried={addToTried}
-            />
-          )}
+          </main>
         </div>
-      </main>
-
+      </div>
     </div>
   );
 }
