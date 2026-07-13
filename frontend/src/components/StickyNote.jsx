@@ -6,6 +6,7 @@ const NOTES = [
     color: "from-rose-100/85 to-rose-50/75",
     glow: "bg-rose-400/25",
     tape: "bg-rose-300",
+    tapePos: "-top-3 left-8 rotate-[-8deg]",
     numberColor: "text-rose-500",
     rotate: "-rotate-6",
     position:
@@ -17,6 +18,7 @@ const NOTES = [
     color: "from-amber-100/85 to-amber-50/75",
     glow: "bg-amber-400/25",
     tape: "bg-amber-300",
+    tapePos: "-top-2 left-10 rotate-[11deg]",
     numberColor: "text-amber-600",
     rotate: "rotate-3",
     position:
@@ -28,6 +30,7 @@ const NOTES = [
     color: "from-teal-100/85 to-teal-50/75",
     glow: "bg-teal-400/25",
     tape: "bg-teal-300",
+    tapePos: "-top-3 left-1/2 -translate-x-1/2 rotate-[-4deg]",
     numberColor: "text-teal-600",
     rotate: "rotate-2",
     position:
@@ -39,6 +42,7 @@ const NOTES = [
     color: "from-blue-100/85 to-blue-50/75",
     glow: "bg-blue-400/25",
     tape: "bg-blue-300",
+    tapePos: "-top-2 left-5 rotate-[14deg]",
     numberColor: "text-blue-600",
     rotate: "-rotate-3",
     position:
@@ -47,14 +51,14 @@ const NOTES = [
   },
 ];
 
-function StickyNote({ noteRef, number, color, glow, tape, numberColor, rotate, position, children }) {
+function StickyNote({ noteRef, number, color, glow, tape, tapePos, numberColor, rotate, position, children }) {
   return (
     <div ref={noteRef} className={`${position} ${rotate}`}>
       <div className={`absolute -z-10 -inset-3 rounded-2xl ${glow} blur-xl`} />
       <div
         className={`relative w-[190px] rounded-2xl bg-gradient-to-br ${color} backdrop-blur-md border border-white/50 shadow-lg p-4`}>
         <div
-          className={`absolute -top-3 left-8 w-8 h-5 rounded-sm shadow-sm rotate-[-8deg] ${tape}`}
+          className={`absolute w-8 h-5 rounded-sm shadow-sm ${tapePos} ${tape}`}
         />
         <span className={`text-xs font-bold ${numberColor}`}>{number}</span>
         <p className="text-sm font-semibold text-[#1c1c3a] mt-1 leading-snug">

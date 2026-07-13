@@ -292,7 +292,7 @@ export default function App() {
           />
 
           <main className="w-full flex-1 overflow-y-auto">
-            <div className="max-w-sm mx-auto px-4 py-6 md:py-8">
+            <div className="max-w-sm mx-auto px-4 py-6 md:pt-5 md:pb-8">
               {error && (
                 <div className="mb-4 bg-red-50 border border-red-200 text-red-600 rounded-2xl px-4 py-3 text-sm">
                   {error}

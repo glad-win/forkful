@@ -2,7 +2,7 @@ import { User, UserCheck } from "lucide-react";
 
 export default function Header({ onLogoClick, onMyPlaces, user, onSignOut, onSignIn }) {
   return (
-    <header className="w-full bg-white border-b border-gray-100 py-3 flex-shrink-0">
+    <header className="w-full bg-white border-b border-gray-100 py-3 md:pt-4 flex-shrink-0">
       <div className="max-w-sm mx-auto px-4 flex items-center gap-2">
         <button onClick={onLogoClick} className="flex items-center gap-1.5">
           <h1 className="text-lg font-bold tracking-tight">nom-nom</h1>
