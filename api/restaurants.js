@@ -37,5 +37,5 @@ export default async function handler(req, res) {
 
   const data = await response.json();
   const results = (data.results || []).filter((r) => !excludeIds.has(r.fsq_place_id));
-  return res.status(200).json({ results: results.slice(0, 5) });
+  return res.status(200).json({ results: results.slice(0, 10) });
 }
