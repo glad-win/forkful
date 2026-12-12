@@ -297,7 +297,7 @@ export default function App() {
       />
 
       <main className="w-full flex-1">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
           {error && (
             <div className="mb-6 bg-red-50 border border-red-200 text-red-700 rounded-2xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
               <span>{error}</span>

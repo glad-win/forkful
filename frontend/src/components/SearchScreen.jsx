@@ -31,7 +31,7 @@ export default function SearchScreen({ onSearch, loading }) {
   const hasText = Boolean(craving.trim());
 
   return (
-    <div className="max-w-3xl mx-auto flex flex-col gap-7 pt-12 sm:pt-20">
+    <div className="max-w-3xl mx-auto flex flex-col gap-7 pt-14 sm:pt-24">
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#111312] leading-[1.08]">
           Where are we eating?

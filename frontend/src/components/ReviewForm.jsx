@@ -78,12 +78,12 @@ export default function ReviewForm({
         </div>
       </div>
 
-      <input
-        type="text"
+      <textarea
         value={note}
         onChange={(e) => onNoteChange(e.target.value)}
         placeholder="Optional note (dish to order, vibe...)"
-        className="w-full h-9 rounded-lg bg-[#FAF9F6] border border-[#111312]/12 focus:border-[#C84B31] focus:bg-white focus:outline-none px-3 text-sm text-[#111312] placeholder:text-[#8E9590] transition-colors"
+        rows={3}
+        className="w-full min-h-[84px] rounded-lg bg-[#FAF9F6] border border-[#111312]/12 focus:border-[#C84B31] focus:bg-white focus:outline-none px-3 py-2 text-base sm:text-sm leading-snug text-[#111312] placeholder:text-[#8E9590] resize-none transition-colors"
       />
 
       <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#111312]/10">

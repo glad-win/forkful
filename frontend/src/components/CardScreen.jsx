@@ -132,7 +132,7 @@ export default function CardScreen({
 
   if (categoryCount >= categoryLimit) {
     return (
-      <div className="max-w-xl mx-auto pt-4 sm:pt-5 flex flex-col gap-3">
+      <div className="max-w-xl mx-auto flex flex-col gap-3">
         {renderShortlistBar()}
 
         <div className="bg-white rounded-xl border border-[#111312]/12 p-8 text-center flex flex-col items-center gap-5">
@@ -190,7 +190,7 @@ export default function CardScreen({
   const cardOpacity = animDir ? 0 : entering ? 0 : 1;
 
   return (
-    <div className="max-w-xl mx-auto pt-4 sm:pt-5 flex flex-col gap-3">
+    <div className="max-w-xl mx-auto flex flex-col gap-3">
       {/* Visible Shortlist Bar Above Card */}
       {renderShortlistBar()}
 
@@ -312,12 +312,12 @@ export default function CardScreen({
               )}
 
               {/* Action Dock */}
-              <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-[#111312]/10">
+              <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-3 border-t border-[#111312]/10">
                 <button
                   type="button"
                   onClick={() => advance("left")}
-                  className="h-10 px-3 rounded-lg border border-[#111312]/15 bg-white hover:bg-[#FAF9F6] text-xs sm:text-sm font-medium text-[#5C6660] hover:text-[#111312] transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
-                  <X size={15} strokeWidth={2.2} />
+                  className="h-10 px-2 sm:px-3 rounded-lg whitespace-nowrap border border-[#111312]/15 bg-white hover:bg-[#FAF9F6] text-xs sm:text-sm font-medium text-[#5C6660] hover:text-[#111312] transition-colors flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer">
+                  <X size={15} strokeWidth={2.2} className="shrink-0 max-[359px]:hidden" />
                   Pass
                 </button>
 
@@ -328,13 +328,13 @@ export default function CardScreen({
                     onWantToTry(current);
                     advance("right");
                   }}
-                  className="h-10 px-3 rounded-lg bg-[#C84B31] hover:bg-[#B03F27] disabled:bg-[#F3F1EC] disabled:text-[#8E9590] disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                  className="h-10 px-2 sm:px-3 rounded-lg whitespace-nowrap bg-[#C84B31] hover:bg-[#B03F27] disabled:bg-[#F3F1EC] disabled:text-[#8E9590] disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer">
                   <Heart
                     size={15}
                     strokeWidth={2.1}
-                    className={
+                    className={`shrink-0 max-[359px]:hidden ${
                       categoryCount < categoryLimit ? "fill-white" : ""
-                    }
+                    }`}
                   />
                   Save
                 </button>
@@ -342,8 +342,8 @@ export default function CardScreen({
                 <button
                   type="button"
                   onClick={openReview}
-                  className="h-10 px-3 rounded-lg bg-[#F3F1EC] hover:bg-[#EAE8E3] text-[#111312] text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
-                  <Check size={15} strokeWidth={2.3} />
+                  className="h-10 px-2 sm:px-3 rounded-lg whitespace-nowrap bg-[#F3F1EC] hover:bg-[#EAE8E3] text-[#111312] text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer">
+                  <Check size={15} strokeWidth={2.3} className="shrink-0 max-[359px]:hidden" />
                   Been here
                 </button>
               </div>

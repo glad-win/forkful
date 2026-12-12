@@ -140,7 +140,7 @@ export default function MyPlacesScreen({
   }
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col gap-5 pt-3 sm:pt-5">
+    <div className="max-w-4xl mx-auto flex flex-col gap-5">
       {/* Review Modal / Sheet */}
       <ReviewSheet
         open={Boolean(reviewTarget)}
@@ -252,7 +252,7 @@ export default function MyPlacesScreen({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter saved places..."
-                className="w-full bg-transparent text-sm text-[#111312] placeholder:text-[#8E9590] focus:outline-none"
+                className="w-full bg-transparent text-base sm:text-sm text-[#111312] placeholder:text-[#8E9590] focus:outline-none"
               />
               {searchQuery && (
                 <button
