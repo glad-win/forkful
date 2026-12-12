@@ -3,16 +3,20 @@ import SearchScreen from "./components/SearchScreen";
 import CardScreen from "./components/CardScreen";
 import MyPlacesScreen from "./components/MyPlacesScreen";
 import AuthModal from "./components/AuthModal";
-import StickyNotes from "./components/StickyNote";
-import DesktopBackdrop from "./components/DesktopBackdrop";
 import Header from "./components/Header";
 import { supabase } from "./lib/supabase";
 
 const SCREENS = { SEARCH: "search", CARDS: "cards", MY_PLACES: "my_places" };
 
-function loadStorage(key) {
+function loadStorage(key, fallbackKey) {
   try {
-    return JSON.parse(localStorage.getItem(key)) || [];
+    const primary = localStorage.getItem(key);
+    if (primary) return JSON.parse(primary) || [];
+    if (fallbackKey) {
+      const legacy = localStorage.getItem(fallbackKey);
+      if (legacy) return JSON.parse(legacy) || [];
+    }
+    return [];
   } catch {
     return [];
   }
@@ -25,20 +29,22 @@ export default function App() {
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [wantToTry, setWantToTry] = useState(() =>
-    loadStorage("nom-nom:want-to-try"),
+    loadStorage("forkful:want-to-try", "nom-nom:want-to-try"),
   );
-  const [tried, setTried] = useState(() => loadStorage("nom-nom:tried"));
+  const [tried, setTried] = useState(() =>
+    loadStorage("forkful:tried", "nom-nom:tried"),
+  );
   const [user, setUser] = useState(null);
   const [showAuth, setShowAuth] = useState(false);
 
   const API_URL = import.meta.env.VITE_API_URL || "/api";
 
   useEffect(() => {
-    localStorage.setItem("nom-nom:want-to-try", JSON.stringify(wantToTry));
+    localStorage.setItem("forkful:want-to-try", JSON.stringify(wantToTry));
   }, [wantToTry]);
 
   useEffect(() => {
-    localStorage.setItem("nom-nom:tried", JSON.stringify(tried));
+    localStorage.setItem("forkful:tried", JSON.stringify(tried));
   }, [tried]);
 
   useEffect(() => {
@@ -91,8 +97,8 @@ export default function App() {
   }
 
   async function uploadLocalToSupabase(u) {
-    const localWtt = loadStorage("nom-nom:want-to-try");
-    const localTried = loadStorage("nom-nom:tried");
+    const localWtt = loadStorage("forkful:want-to-try", "nom-nom:want-to-try");
+    const localTried = loadStorage("forkful:tried", "nom-nom:tried");
 
     if (localWtt.length > 0) {
       await supabase.from("want_to_try").upsert(
@@ -257,79 +263,84 @@ export default function App() {
     setUser(null);
     setWantToTry([]);
     setTried([]);
+    localStorage.removeItem("forkful:want-to-try");
+    localStorage.removeItem("forkful:tried");
     localStorage.removeItem("nom-nom:want-to-try");
     localStorage.removeItem("nom-nom:tried");
     setScreen(SCREENS.SEARCH);
   }
 
+  const savedInCategory = wantToTry.filter(
+    (r) => r.searchCategory === searchTerm,
+  );
+
   return (
-    <div className="min-h-dvh w-full bg-white md:relative md:z-0 md:overflow-hidden md:bg-gradient-to-br md:from-[#000018] md:via-[#0c0530] md:to-[#1c0a45] md:flex md:items-center md:justify-center md:p-8">
+    <div className="min-h-dvh w-full bg-[#F5F2EB] text-[#16201C] flex flex-col">
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
 
-      <DesktopBackdrop />
+      <Header
+        screen={screen}
+        canDiscover={restaurants.length > 0 || Boolean(searchTerm)}
+        savedCount={wantToTry.length + tried.length}
+        onLogoClick={() => {
+          setError(null);
+          setScreen(SCREENS.SEARCH);
+        }}
+        onDiscoverClick={() => setScreen(SCREENS.CARDS)}
+        onMyPlaces={() => {
+          setError(null);
+          setScreen(SCREENS.MY_PLACES);
+        }}
+        user={user}
+        onSignOut={handleSignOut}
+        onSignIn={() => setShowAuth(true)}
+      />
 
-      <div className="md:relative md:z-10">
-        <div className="hidden md:block absolute -z-10 -inset-6 rounded-[3rem] bg-indigo-400/40 blur-2xl" />
-
-        <StickyNotes />
-
-        <div
-          className={`h-dvh w-full flex flex-col overflow-hidden md:h-[88dvh] md:w-[400px] md:flex-none md:rounded-[2.2rem] md:border md:border-white/60 md:shadow-[0_30px_70px_-20px_rgba(99,102,241,0.35)] ${screen === SCREENS.MY_PLACES ? "" : "bg-white"}`}
-          style={
-            screen === SCREENS.MY_PLACES
-              ? {
-                  background:
-                    "linear-gradient(to bottom, #ffffff 0%, #F5F5FE 30%)",
-                }
-              : {}
-          }>
-          <Header
-            onLogoClick={() => setScreen(SCREENS.SEARCH)}
-            onMyPlaces={() => setScreen(SCREENS.MY_PLACES)}
-            user={user}
-            onSignOut={handleSignOut}
-            onSignIn={() => setShowAuth(true)}
-          />
-
-          <main className="w-full flex-1 overflow-y-auto">
-            <div className="max-w-sm mx-auto px-4 py-6 md:pt-5 md:pb-8">
-              {error && (
-                <div className="mb-4 bg-red-50 border border-red-200 text-red-600 rounded-2xl px-4 py-3 text-sm">
-                  {error}
-                </div>
-              )}
-
-              {screen === SCREENS.SEARCH && (
-                <SearchScreen onSearch={handleSearch} loading={loading} />
-              )}
-              {screen === SCREENS.CARDS && (
-                <CardScreen
-                  restaurants={restaurants}
-                  searchTerm={searchTerm}
-                  onWantToTry={addToWantToTry}
-                  onTried={addToTried}
-                  onDone={() => setScreen(SCREENS.SEARCH)}
-                  onMyPlaces={() => setScreen(SCREENS.MY_PLACES)}
-                  categoryCount={
-                    wantToTry.filter((r) => r.searchCategory === searchTerm)
-                      .length
-                  }
-                  categoryLimit={NEXT_UP_PER_CATEGORY}
-                />
-              )}
-              {screen === SCREENS.MY_PLACES && (
-                <MyPlacesScreen
-                  wantToTry={wantToTry}
-                  tried={tried}
-                  onRemoveWantToTry={removeFromWantToTry}
-                  onRemoveTried={removeFromTried}
-                  onTried={addToTried}
-                />
-              )}
+      <main className="w-full flex-1">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+          {error && (
+            <div className="mb-6 bg-red-50 border border-red-200 text-red-700 rounded-2xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
+              <span>{error}</span>
+              <button
+                onClick={() => setError(null)}
+                className="text-xs font-semibold text-red-500 hover:text-red-700">
+                Dismiss
+              </button>
             </div>
-          </main>
+          )}
+
+          {screen === SCREENS.SEARCH && (
+            <SearchScreen onSearch={handleSearch} loading={loading} />
+          )}
+
+          {screen === SCREENS.CARDS && (
+            <CardScreen
+              restaurants={restaurants}
+              searchTerm={searchTerm}
+              savedSpots={savedInCategory}
+              onWantToTry={addToWantToTry}
+              onTried={addToTried}
+              onRemoveWantToTry={removeFromWantToTry}
+              onDone={() => setScreen(SCREENS.SEARCH)}
+              onMyPlaces={() => setScreen(SCREENS.MY_PLACES)}
+              categoryCount={savedInCategory.length}
+              categoryLimit={NEXT_UP_PER_CATEGORY}
+            />
+          )}
+
+          {screen === SCREENS.MY_PLACES && (
+            <MyPlacesScreen
+              wantToTry={wantToTry}
+              tried={tried}
+              onRemoveWantToTry={removeFromWantToTry}
+              onRemoveTried={removeFromTried}
+              onTried={addToTried}
+              onExplore={() => setScreen(SCREENS.SEARCH)}
+              onSearchCategory={handleSearch}
+            />
+          )}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

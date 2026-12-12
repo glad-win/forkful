@@ -1,5 +1,5 @@
 const FSQ_API_URL = "https://places-api.foursquare.com/places/search";
-const FSQ_FIELDS = "fsq_place_id,name,categories,location,tel,website";
+const FSQ_FIELDS = "fsq_place_id,name,categories,location,tel,website,latitude,longitude";
 
 export default async function handler(req, res) {
   const { cuisine, location = "Toronto, ON", exclude = "" } = req.query;

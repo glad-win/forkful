@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
 export default function AuthModal({ onClose }) {
@@ -9,25 +10,28 @@ export default function AuthModal({ onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
-      <div className="bg-white rounded-3xl p-6 w-full max-w-sm flex flex-col gap-5 shadow-2xl">
-        <div className="flex items-start justify-between">
+    <div className="fixed inset-0 bg-[#16201C]/40 backdrop-blur-[2px] flex items-center justify-center z-50 px-4">
+      <div className="bg-white rounded-3xl border border-[#E0D9CD] p-6 w-full max-w-sm flex flex-col gap-5 shadow-2xl">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 className="text-lg font-bold">Sign in to sync</h3>
-            <p className="text-sm text-gray-400 mt-0.5">
-              Save your places across devices
+            <h3 className="text-lg font-bold text-[#16201C]">
+              Sign in to sync
+            </h3>
+            <p className="text-sm text-[#64706A] mt-0.5">
+              Keep your Toronto shortlist across devices
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-300 hover:text-gray-500 transition-colors w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100">
-            ✕
+            aria-label="Close"
+            className="w-8 h-8 rounded-full bg-[#F5F2EB] hover:bg-[#EAE5DC] text-[#64706A] hover:text-[#16201C] flex items-center justify-center transition-colors">
+            <X size={15} />
           </button>
         </div>
 
         <button
           onClick={handleGoogleSignIn}
-          className="flex items-center justify-center gap-3 border-2 border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold py-3 px-4 rounded-2xl transition-colors text-sm">
+          className="flex items-center justify-center gap-3 border border-[#E0D9CD] bg-[#F5F2EB]/60 hover:bg-[#EAE5DC] text-[#16201C] font-semibold py-3 px-4 rounded-2xl transition-colors text-sm">
           <svg width="16" height="16" viewBox="0 0 18 18">
             <path
               fill="#4285F4"
@@ -49,9 +53,9 @@ export default function AuthModal({ onClose }) {
           Continue with Google
         </button>
 
-        <p className="text-xs text-gray-400 text-center leading-relaxed">
-          Or just close this — the app works fine without an account. Your
-          places are saved locally on this device.
+        <p className="text-xs text-[#64706A] text-center leading-relaxed">
+          Or just close this — forkful works without an account and saves your
+          places locally on this device.
         </p>
       </div>
     </div>

@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { X } from "lucide-react";
+
+const RATING_LABELS = ["Skip", "Fair", "Good", "Great", "Must-go"];
 
 export default function ReviewForm({
   restaurant,
@@ -9,7 +12,6 @@ export default function ReviewForm({
   onSave,
   onCancel,
   compact = false,
-  edgeHeader = false,
 }) {
   const [expanded, setExpanded] = useState(false);
 
@@ -19,122 +21,111 @@ export default function ReviewForm({
     .filter(Boolean)
     .join(" · ");
 
-  const pct = ((rating - 1) / 4) * 100;
+  return (
+    <div className="flex flex-col bg-white rounded-3xl overflow-hidden">
+      {/* Header */}
+      <div className="px-5 py-4 bg-[#F5F2EB] border-b border-[#E0D9CD] flex items-start justify-between gap-3">
+        <div
+          className="min-w-0 flex-1 cursor-pointer"
+          onClick={() => setExpanded((e) => !e)}>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E6B52]">
+            Log your visit
+          </span>
+          <h3
+            className={`font-semibold tracking-tight text-[#16201C] leading-tight mt-0.5 ${
+              compact ? "text-base" : "text-lg"
+            } ${expanded ? "" : "truncate"}`}>
+            {restaurant.name}
+          </h3>
+          {address && (
+            <p
+              className={`text-xs text-[#64706A] mt-0.5 ${
+                expanded ? "" : "truncate"
+              }`}>
+              {address}
+            </p>
+          )}
+        </div>
 
-  const header = (
-    <div
-      className={`flex items-center gap-3 cursor-pointer ${
-        edgeHeader
-          ? "px-5 py-5"
-          : `rounded-2xl ${compact ? "px-3 py-4" : "px-3 py-5"}`
-      }`}
-      onClick={() => setExpanded((e) => !e)}
-      style={{
-        background:
-          "linear-gradient(to right, #FFDD99 0%, #FFDD99 25%, #FFF5CC 50%, #FFDD99 75%, #FFDD99 100%)",
-      }}>
-      <img
-        src="/clipboard.png"
-        alt=""
-        className={`flex-shrink-0 ${compact ? "w-10 h-10" : "w-12 h-12"}`}
-      />
-      <div className="flex-1 min-w-0">
-        <p
-          className={`font-semibold leading-tight ${compact ? "text-base" : "text-lg"} ${expanded ? "" : "truncate"}`}>
-          {restaurant.name}
-        </p>
-        {address && (
-          <p
-            className={`font-medium ${compact ? "text-sm" : "text-base"} ${expanded ? "" : "truncate"}`}>
-            {address}
-          </p>
+        {onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            aria-label="Close"
+            className="w-8 h-8 rounded-full bg-white border border-[#E0D9CD] flex items-center justify-center text-[#64706A] hover:text-[#16201C] transition-colors flex-shrink-0">
+            <X size={15} />
+          </button>
         )}
       </div>
-    </div>
-  );
 
-  const body = (
-    <>
-      <p className="text-lg font-bold">Did you enjoy it?</p>
+      {/* Body */}
+      <div className={`flex flex-col gap-5 ${compact ? "p-4" : "p-5"}`}>
+        <div>
+          <div className="flex items-center justify-between mb-2.5">
+            <span className="text-xs font-semibold text-[#16201C]">
+              How was it?
+            </span>
+            <span className="text-xs font-semibold text-[#1E6B52] tabular-nums">
+              {RATING_LABELS[(rating || 3) - 1]} ({rating || 3}/5)
+            </span>
+          </div>
 
-      <div className="flex flex-col gap-3">
-        <div className="relative flex items-center">
-          <input
-            type="range"
-            min={1}
-            max={5}
-            step={1}
-            value={rating}
-            onChange={(e) => onRatingChange(Number(e.target.value))}
-            className="w-full rating-slider relative z-10"
-            style={{
-              background: `linear-gradient(to right, #4D4DE9 ${pct}%, #EBEBF8 ${pct}%)`,
-            }}
-          />
-          <img
-            src={`/${rating}-emoji.png`}
-            alt={`${rating}`}
-            className="absolute w-8 h-8 pointer-events-none z-20"
-            style={{
-              left: `calc(${pct}% + ${11 - pct * 0.22}px)`,
-              transform: "translateX(-50%)",
-            }}
+          <div className="grid grid-cols-5 gap-2">
+            {[1, 2, 3, 4, 5].map((n) => {
+              const active = rating === n;
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => onRatingChange(n)}
+                  className={`py-2.5 rounded-2xl text-xs font-semibold tabular-nums border transition-all flex flex-col items-center gap-0.5 ${
+                    active
+                      ? "bg-[#1E6B52] text-white border-[#1E6B52] shadow-sm"
+                      : "bg-[#F5F2EB]/60 text-[#16201C] border-[#E0D9CD] hover:bg-[#EAE5DC]"
+                  }`}>
+                  <span className="text-sm">{n}</span>
+                  <span
+                    className={`text-[10px] font-medium ${
+                      active ? "text-white/85" : "text-[#64706A]"
+                    }`}>
+                    {RATING_LABELS[n - 1]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-[#16201C] mb-2">
+            Notes for next time
+          </label>
+          <textarea
+            value={note}
+            onChange={(e) => onNoteChange(e.target.value)}
+            placeholder="What did you order? Worth coming back?"
+            rows={compact ? 3 : 4}
+            className="w-full bg-[#F5F2EB] border border-[#E0D9CD] rounded-2xl px-3.5 py-3 text-sm text-[#16201C] placeholder:text-[#64706A]/70 focus:outline-none focus:border-[#1E6B52] resize-none transition-colors"
           />
         </div>
-        <div className="flex justify-between">
-          <span className="text-xs font-semibold text-[#9292B4]">Very low</span>
-          <span className="text-xs font-semibold text-[#9292B4]">
-            Very high
-          </span>
+
+        <div className="flex gap-2.5">
+          {onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="flex-1 py-3 rounded-2xl border border-[#E0D9CD] bg-white hover:bg-[#EAE5DC]/60 text-xs font-semibold text-[#16201C] transition-colors">
+              Cancel
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onSave}
+            className="flex-1 py-3 rounded-2xl bg-[#1E6B52] hover:bg-[#175440] text-white text-xs font-semibold transition-colors shadow-sm">
+            Save to Been Here
+          </button>
         </div>
       </div>
-
-      <textarea
-        value={note}
-        onChange={(e) => onNoteChange(e.target.value)}
-        placeholder="Example: I'm coming back tomorrow."
-        rows={compact ? 3 : 4}
-        className={`w-full bg-[#EBEBF8] rounded-xl px-4 text-base font-semibold placeholder:font-semibold placeholder:text-[#9292B4] focus:outline-none resize-none ${compact ? "py-3" : "py-3.5"}`}
-      />
-
-      {onCancel ? (
-        <div className="flex gap-3">
-          <button
-            onClick={onCancel}
-            className={`flex-1 bg-[#EBEBF8] font-semibold rounded-full text-base hover:bg-[#ddddf2] transition-colors ${compact ? "py-3" : "py-3.5"}`}>
-            Cancel
-          </button>
-          <button
-            onClick={onSave}
-            className={`flex-1 bg-[#4D4DE9] hover:bg-[#3d3dd9] text-white text-base font-semibold rounded-full transition-colors ${compact ? "py-3" : "py-3.5"}`}>
-            Save
-          </button>
-        </div>
-      ) : (
-        <div className="flex justify-center">
-          <button
-            onClick={onSave}
-            className={`w-64 bg-[#4D4DE9] hover:bg-[#3d3dd9] text-white text-base font-semibold rounded-full transition-colors ${compact ? "py-3" : "py-3.5"}`}>
-            Save
-          </button>
-        </div>
-      )}
-    </>
-  );
-
-  if (edgeHeader) {
-    return (
-      <div className="flex flex-col">
-        {header}
-        <div className="flex flex-col gap-4 px-5 py-5">{body}</div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex flex-col gap-4">
-      {header}
-      {body}
     </div>
   );
 }
