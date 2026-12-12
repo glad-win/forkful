@@ -1,7 +1,12 @@
-import { useState } from "react";
 import { X } from "lucide-react";
 
-const RATING_LABELS = ["Skip", "Fair", "Good", "Great", "Must-go"];
+const SCORE_TEXT = {
+  1: "1 / 5 · Rough",
+  2: "2 / 5 · Below average",
+  3: "3 / 5 · Solid",
+  4: "4 / 5 · Great",
+  5: "5 / 5 · Standout",
+};
 
 export default function ReviewForm({
   restaurant,
@@ -11,121 +16,89 @@ export default function ReviewForm({
   onNoteChange,
   onSave,
   onCancel,
-  compact = false,
 }) {
-  const [expanded, setExpanded] = useState(false);
-
-  const nb =
-    restaurant.location?.neighborhood?.[0] || restaurant.location?.locality;
-  const address = [restaurant.location?.address, nb]
+  const neighbourhood =
+    restaurant?.location?.neighborhood?.[0] || restaurant?.location?.locality;
+  const address = [restaurant?.location?.address, neighbourhood]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 
   return (
-    <div className="flex flex-col bg-white rounded-3xl overflow-hidden">
-      {/* Header */}
-      <div className="px-5 py-4 bg-[#F5F2EB] border-b border-[#E0D9CD] flex items-start justify-between gap-3">
-        <div
-          className="min-w-0 flex-1 cursor-pointer"
-          onClick={() => setExpanded((e) => !e)}>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E6B52]">
-            Log your visit
-          </span>
-          <h3
-            className={`font-semibold tracking-tight text-[#16201C] leading-tight mt-0.5 ${
-              compact ? "text-base" : "text-lg"
-            } ${expanded ? "" : "truncate"}`}>
-            {restaurant.name}
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSave();
+      }}
+      className="bg-white rounded-none p-5 flex flex-col gap-3.5">
+      <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#111312]/10">
+        <div className="min-w-0">
+          <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#111312] truncate">
+            {restaurant?.name}
           </h3>
           {address && (
-            <p
-              className={`text-xs text-[#64706A] mt-0.5 ${
-                expanded ? "" : "truncate"
-              }`}>
-              {address}
-            </p>
+            <p className="text-xs text-[#5C6660] truncate mt-0.5">{address}</p>
           )}
         </div>
 
-        {onCancel && (
-          <button
-            type="button"
-            onClick={onCancel}
-            aria-label="Close"
-            className="w-8 h-8 rounded-full bg-white border border-[#E0D9CD] flex items-center justify-center text-[#64706A] hover:text-[#16201C] transition-colors flex-shrink-0">
-            <X size={15} />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={onCancel}
+          aria-label="Back to card"
+          className="w-8 h-8 rounded-lg text-[#5C6660] hover:text-[#111312] hover:bg-[#F3F1EC] inline-flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+          <X size={15} />
+        </button>
       </div>
 
-      {/* Body */}
-      <div className={`flex flex-col gap-5 ${compact ? "p-4" : "p-5"}`}>
-        <div>
-          <div className="flex items-center justify-between mb-2.5">
-            <span className="text-xs font-semibold text-[#16201C]">
-              How was it?
-            </span>
-            <span className="text-xs font-semibold text-[#1E6B52] tabular-nums">
-              {RATING_LABELS[(rating || 3) - 1]} ({rating || 3}/5)
-            </span>
-          </div>
-
-          <div className="grid grid-cols-5 gap-2">
-            {[1, 2, 3, 4, 5].map((n) => {
-              const active = rating === n;
-              return (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => onRatingChange(n)}
-                  className={`py-2.5 rounded-2xl text-xs font-semibold tabular-nums border transition-all flex flex-col items-center gap-0.5 ${
-                    active
-                      ? "bg-[#1E6B52] text-white border-[#1E6B52] shadow-sm"
-                      : "bg-[#F5F2EB]/60 text-[#16201C] border-[#E0D9CD] hover:bg-[#EAE5DC]"
-                  }`}>
-                  <span className="text-sm">{n}</span>
-                  <span
-                    className={`text-[10px] font-medium ${
-                      active ? "text-white/85" : "text-[#64706A]"
-                    }`}>
-                    {RATING_LABELS[n - 1]}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-[#5C6660]">Rating</span>
+          <span className="text-xs font-medium text-[#C84B31] tabular-nums">
+            {SCORE_TEXT[rating] || `${rating} / 5`}
+          </span>
         </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-[#16201C] mb-2">
-            Notes for next time
-          </label>
-          <textarea
-            value={note}
-            onChange={(e) => onNoteChange(e.target.value)}
-            placeholder="What did you order? Worth coming back?"
-            rows={compact ? 3 : 4}
-            className="w-full bg-[#F5F2EB] border border-[#E0D9CD] rounded-2xl px-3.5 py-3 text-sm text-[#16201C] placeholder:text-[#64706A]/70 focus:outline-none focus:border-[#1E6B52] resize-none transition-colors"
-          />
-        </div>
-
-        <div className="flex gap-2.5">
-          {onCancel && (
-            <button
-              type="button"
-              onClick={onCancel}
-              className="flex-1 py-3 rounded-2xl border border-[#E0D9CD] bg-white hover:bg-[#EAE5DC]/60 text-xs font-semibold text-[#16201C] transition-colors">
-              Cancel
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={onSave}
-            className="flex-1 py-3 rounded-2xl bg-[#1E6B52] hover:bg-[#175440] text-white text-xs font-semibold transition-colors shadow-sm">
-            Save to Been Here
-          </button>
+        <div className="grid grid-cols-5 gap-1.5">
+          {[1, 2, 3, 4, 5].map((value) => {
+            const active = rating === value;
+            return (
+              <button
+                key={value}
+                type="button"
+                onClick={() => onRatingChange(value)}
+                aria-pressed={active}
+                className={`h-9 rounded-lg border text-sm font-semibold tabular-nums transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[#C84B31] border-[#C84B31] text-white"
+                    : "bg-[#FAF9F6] border-[#111312]/12 text-[#111312] hover:bg-[#F3F1EC]"
+                }`}>
+                {value}
+              </button>
+            );
+          })}
         </div>
       </div>
-    </div>
+
+      <input
+        type="text"
+        value={note}
+        onChange={(e) => onNoteChange(e.target.value)}
+        placeholder="Optional note (dish to order, vibe...)"
+        className="w-full h-9 rounded-lg bg-[#FAF9F6] border border-[#111312]/12 focus:border-[#C84B31] focus:bg-white focus:outline-none px-3 text-sm text-[#111312] placeholder:text-[#8E9590] transition-colors"
+      />
+
+      <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#111312]/10">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="h-10 px-3 rounded-lg bg-[#F3F1EC] hover:bg-[#EAE8E3] text-[#111312] text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="h-10 px-3 rounded-lg bg-[#C84B31] hover:bg-[#B03F27] text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+          Save visit
+        </button>
+      </div>
+    </form>
   );
 }
