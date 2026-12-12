@@ -1,11 +1,11 @@
-# nom-nom
+# forkful
 
 Toronto restaurant discovery — search by categories, and build your food lists.
 
 ## Structure
 
 ```
-nom-nom/
+forkful/
 ├── api/        JavaScript serverless function — Foursquare API proxy (Vercel)
 └── frontend/   React + Vite + Tailwind CSS
 ```
