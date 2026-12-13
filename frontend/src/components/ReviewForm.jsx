@@ -16,6 +16,7 @@ export default function ReviewForm({
   onNoteChange,
   onSave,
   onCancel,
+  showClose = true,
 }) {
   const neighbourhood =
     restaurant?.location?.neighborhood?.[0] || restaurant?.location?.locality;
@@ -36,17 +37,19 @@ export default function ReviewForm({
             {restaurant?.name}
           </h3>
           {address && (
-            <p className="text-xs text-[#5C6660] truncate mt-0.5">{address}</p>
+            <p className="text-sm text-[#5C6660] truncate mt-0.5">{address}</p>
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={onCancel}
-          aria-label="Back to card"
-          className="w-8 h-8 rounded-lg text-[#5C6660] hover:text-[#111312] hover:bg-[#F3F1EC] inline-flex items-center justify-center transition-colors shrink-0 cursor-pointer">
-          <X size={15} />
-        </button>
+        {showClose && (
+          <button
+            type="button"
+            onClick={onCancel}
+            aria-label="Back to card"
+            className="w-8 h-8 rounded-lg text-[#5C6660] hover:text-[#111312] hover:bg-[#F3F1EC] inline-flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+            <X size={15} />
+          </button>
+        )}
       </div>
 
       <div className="flex flex-col gap-1.5">

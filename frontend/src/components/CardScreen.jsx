@@ -94,7 +94,7 @@ export default function CardScreen({
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2">
           {Array.from({ length: categoryLimit }).map((_, i) => {
             const spot = savedSpots[i];
             if (spot) {
@@ -154,13 +154,13 @@ export default function CardScreen({
             <button
               type="button"
               onClick={onMyPlaces}
-              className="flex-1 h-10 bg-[#C84B31] hover:bg-[#B03F27] text-white font-medium px-4 rounded-lg transition-colors text-sm cursor-pointer">
+              className="w-full sm:flex-1 h-10 shrink-0 bg-[#C84B31] hover:bg-[#B03F27] text-white font-medium px-4 rounded-lg transition-colors text-sm cursor-pointer">
               View My Places
             </button>
             <button
               type="button"
               onClick={onDone}
-              className="flex-1 h-10 bg-[#F3F1EC] hover:bg-[#EAE8E3] text-[#111312] font-medium px-4 rounded-lg transition-colors text-sm cursor-pointer">
+              className="w-full sm:flex-1 h-10 shrink-0 bg-[#F3F1EC] hover:bg-[#EAE8E3] text-[#111312] font-medium px-4 rounded-lg transition-colors text-sm cursor-pointer">
               New search
             </button>
           </div>
